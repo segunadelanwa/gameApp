@@ -1,0 +1,411 @@
+ 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0b0b0d;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.memory-game {
+  width: 100%;
+  /* max-width: 344px; */
+  min-height: 100vh;
+  margin: 0 auto;
+  /* padding: 16px 22px; */
+  /* background: #0b0b0d; */
+}
+
+.memory-card img {
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+/* Game Header */
+.game-header {
+  width: 100%;
+  min-height: 96px;
+  padding: 15px 10px;
+  margin-bottom: 13px;
+  background: #121522;
+  border: 1px solid #252a38;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 5;
+}
+
+.game-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 11px;
+  color: #ffffff;
+}
+
+.game-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.stat-label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #85899f;
+  text-transform: uppercase;
+}
+.coinIcon {
+  height: 15px;
+}
+
+.stat-value {
+  font-size: 17px;
+  font-weight: 800;
+  color: #8585ff;
+}
+
+/* Cards Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+}
+
+/* Individual Card */
+.memory-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(145deg, #151a29, #10131d);
+  border: 1px solid #292d3b;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  transition: transform 0.2s ease,
+              background 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+ 
+/* ===================================== */
+.card.memory-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #151a29;
+  border: 1px solid #292d3b;
+  border-radius: 9px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.card-front {
+  background-color: #121522;
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  opacity: 1;
+  z-index: 2;
+  border-radius: 9px;
+}
+
+.card-back {
+  background-color: #202b19;
+  opacity: 0;
+  z-index: 1;
+  transform: scale(0.8);
+  border-radius: 9px;
+}
+
+.card-back img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+/* When card is flipped */
+.card.memory-card.flipped .card-front {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+}
+
+.card.memory-card.flipped .card-back {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hover effect */
+.card.memory-card:hover {
+  transform: translateY(-2px);
+  border-color: #7777ff;
+  box-shadow: 0 4px 12px rgba(100, 100, 255, 0.15);
+}
+
+/* Matched cards */
+.card.memory-card.matched {
+  border-color: #36b98a;
+  pointer-events: none;
+}
+
+
+.reset-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 180px;
+  padding: 12px 20px;
+  margin: 8px auto;
+  border: 1px solid #7777ff;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7777ff, #5145cd);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(100, 100, 255, 0.25);
+  transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+  background: linear-gradient(135deg, #9292ff, #6557ee);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(100, 100, 255, 0.4);
+}
+
+.reset-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 8px rgba(100, 100, 255, 0.2);
+}
+
+.reset-btn:focus-visible {
+  outline: 2px solid #aaaaff;
+  outline-offset: 4px;
+}
+
+
+
+/* ========================================== */
+
+
+
+.confetti-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Keep your app above the confetti */
+.app-container {
+  position: relative;
+  z-index: 1;
+    top:0;
+}
+
+
+.memory-card:hover {
+  transform: translateY(-2px);
+  border-color: #7777ff;
+  box-shadow: 0 4px 12px rgba(100, 100, 255, 0.15);
+}
+
+.memory-card:active {
+  transform: scale(0.95);
+}
+
+/* Card when flipped */
+.memory-card.flipped {
+  background: #202642;
+  border-color: #7777ff;
+  color: #a5a5ff;
+}
+
+/* Matched Card */
+.memory-card.matched {
+  background: #142d29;
+  border-color: #36b98a;
+  color: #36e0a5;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Card Flip Animation */
+.memory-card.flipped,
+.memory-card.matched {
+  animation: cardFlip 0.3s ease;
+}
+
+@keyframes cardFlip {
+  0% {
+    transform: rotateY(90deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 360px) {
+  .memory-game {
+    padding: 1px 1px;
+    width: 100%;
+  }
+
+  .card-grid {
+    gap: 6px;
+  }
+
+ 
+
+  .memory-card {
+    font-size: 23px;
+    align-items: center;
+  }
+}
+
+@media (min-width: 500px) {
+  .memory-game {
+    max-width: 380px;
+    padding-top: 25px;
+  }
+
+  .card-grid {
+    gap: 9px;
+  }
+}
+
+.blur-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+}
+
+/* Background image */
+.blur-background {
+  position: absolute;
+  inset: -30px;
+
+  background-image: url("/img/bg.png");
+  background-size: cover;
+  background-position: center;
+
+  filter: blur(1px);
+  transform: scale(1.08);
+  z-index: 0;
+}
+
+/* Dark transparent overlay */
+.blur-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Foreground content */
+.blur-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 15px;
+  color: white;
+}
+/* BACGROUNG IMAGE SLIDE */
+
+.blur-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+}
+
+.blur-background {
+  position: absolute;
+  inset: -30px;
+  z-index: 0;
+}
+
+.blur-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(1px);
+  transform: scale(0.58);
+  animation: fadeIn 1s ease;
+}
+.HeaderIcon{
+  width: 30px;
+  height: 30px;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.blur-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+ 
+
+/* BACGROUNG IMAGE SLIDE */
